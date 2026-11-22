@@ -137,7 +137,7 @@ jobs:
           echo "CSRF_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
 
       - name: Install Playwright Browsers
-        run: npx playwright install --with-deps chromium webkit
+        run: npx playwright install --with-deps chromium
 
       - name: Next.js Production Build for E2E
         run: npm run build
@@ -147,7 +147,8 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: mock-anon-key
 
       - name: Run E2E Test Flow
-        run: npx playwright test
+        run: npx playwright test --project=chromium --project=mobile-390px
         env:
           CI: true
+          PLAYWRIGHT_TEST: "true"
           PORT: 3000

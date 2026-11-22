@@ -51,6 +51,7 @@ export default defineConfig({
       ENCRYPTION_MASTER_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
       SESSION_SECRET: "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
       CSRF_SECRET: "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+      PLAYWRIGHT_TEST: "true",
     },
   },
 });

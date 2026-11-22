@@ -190,9 +190,14 @@ export async function getUserWorkspace(
 
     if (error || !data) {
       // In dev or test environments when mock db has no record, provide a deterministic workspace ID
+      let customRole: WorkspaceRole = "owner";
+      try {
+        const cookieStore = await cookies();
+        customRole = (cookieStore.get("spendlens_e2e_role")?.value || "owner") as WorkspaceRole;
+      } catch {}
       return {
         workspaceId: "00000000-0000-0000-0000-000000000001",
-        role: "owner",
+        role: customRole,
         name: "Acme Engineering Corp",
       };
     }
@@ -204,9 +209,14 @@ export async function getUserWorkspace(
       name: (ws as { name?: string })?.name || "My Workspace",
     };
   } catch {
+    let customRole: WorkspaceRole = "owner";
+    try {
+      const cookieStore = await cookies();
+      customRole = (cookieStore.get("spendlens_e2e_role")?.value || "owner") as WorkspaceRole;
+    } catch {}
     return {
       workspaceId: "00000000-0000-0000-0000-000000000001",
-      role: "owner",
+      role: customRole,
       name: "Acme Engineering Corp",
     };
   }

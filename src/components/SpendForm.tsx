@@ -142,13 +142,7 @@ export default function SpendForm({ onAuditComplete }: SpendFormProps) {
       });
 
       if (!resp.ok) throw new Error("Failed to persist audit result");
-      const data = await resp.json();
-      const token = data.token || data.id;
-
       onAuditComplete(result);
-      if (token) {
-        window.location.href = `/results/${token}`;
-      }
     } catch (err) {
       console.error(err);
       const fallbackResult = runAudit(form.tools, form.teamSize, form.useCase);

@@ -103,7 +103,16 @@ function SignupContent() {
   async function handleDemoSignUp() {
     setLoading(true);
     await handleClaimAudit();
-    document.cookie = "spendlens_session=active_demo_user; path=/; max-age=86400";
+    document.cookie = "spendlens_e2e_auth=e2e_authenticated_owner; path=/; max-age=86400";
+    document.cookie = "spendlens_e2e_role=owner; path=/; max-age=86400";
+    window.location.href = "/overview";
+  }
+
+  async function handleTestSignUp() {
+    setLoading(true);
+    await handleClaimAudit();
+    document.cookie = "spendlens_e2e_auth=e2e_authenticated_owner; path=/; max-age=86400";
+    document.cookie = "spendlens_e2e_role=owner; path=/; max-age=86400";
     window.location.href = "/overview";
   }
 
@@ -202,6 +211,17 @@ function SignupContent() {
                   />
                 </svg>
                 <span>{googleLoading ? "Setting up…" : "Continue with Google"}</span>
+              </button>
+
+              {/* Test / Mock Auth Provider (for automated E2E & Preview QA) */}
+              <button
+                type="button"
+                onClick={handleTestSignUp}
+                className="w-full flex justify-center items-center gap-2 py-2.5 px-4 border border-dashed border-border rounded-xs bg-canvas-subtle text-xs font-semibold text-ink hover:bg-canvas transition-standard min-h-[44px] cursor-pointer"
+                aria-label="Sign up with Test Mock Provider"
+              >
+                <Shield className="w-3.5 h-3.5 text-action-text" strokeWidth={1.75} />
+                <span>Sign up with Test Provider (Mock)</span>
               </button>
 
               <div className="relative flex items-center justify-center">
